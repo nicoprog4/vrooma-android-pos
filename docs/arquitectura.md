@@ -1,48 +1,46 @@
 # Arquitectura del Proyecto
 
-Este documento describe las decisiones arquitectónicas y tecnológicas detrás de **Vrooma-SistemaVentas**.
+## Visión General
+El proyecto `Vrooma-SistemaVentas` está diseñado bajo un patrón de **Modelo-Vista-Controlador (MVC)** evolucionado, incorporando el **Patrón Repositorio** (Repository Pattern) para abstraer el acceso a los datos.
 
-## Patrón de Arquitectura
+Aunque inicialmente proyectado para utilizar **MVVM (Model-View-ViewModel)**, la implementación actual concentra la lógica de interacción en la capa de Presentación (Activities) que interactúan directamente con los Repositorios. Esto forma parte de la deuda técnica documentada para ser refactorizada en el futuro.
 
-El proyecto adopta una variante del patrón **MVVM (Model-View-ViewModel)** junto con el patrón **Repositorio**, que es el estándar recomendado para aplicaciones Android modernas. 
+---
 
-Esta separación de responsabilidades garantiza un código más mantenible, testeable y escalable.
+## Capas de la Arquitectura Actual
 
-### Capas Principales
+### 1. Capa de Presentación (Vista / Controlador)
+- **Componentes:** Actividades (`Activity`), Fragmentos (`Fragment`), Adaptadores (`Adapter`).
+- **Responsabilidad:** Gestionar la Interfaz de Usuario (UI), reaccionar a eventos del usuario y solicitar datos a los repositorios.
+- **Implementación:** Las Actividades funcionan tanto como Vistas (definiendo cómo se muestran los datos) como Controladores (gestionando la lógica de negocio y estado). Utilizan `ViewBinding` para interactuar con los layouts de manera segura.
 
-1.  **Capa de Presentación (UI)**
-    *   Ubicada en `app/src/main/java/com/vrooma/sistemaventas/app/ui/`
-    *   Responsable de renderizar la interfaz y manejar las interacciones del usuario.
-    *   No contiene lógica de negocio compleja ni acceso directo a datos.
+### 2. Capa de Datos (Repositorios)
+- **Componentes:** Clases dentro del paquete `repository` (Ej: `OrderRepository`, `UserRepository`).
+- **Responsabilidad:** Actuar como intermediario entre la capa de presentación y las fuentes de datos (Firebase Firestore, Firebase Storage).
+- **Implementación:** Centraliza toda la lógica de consultas, inserciones y actualizaciones a la base de datos. Asegura que la capa de presentación no interactúe directamente con el SDK de Firebase.
 
-2.  **Capa de Datos (Repository)**
-    *   Ubicada en `app/src/main/java/com/vrooma/sistemaventas/app/repository/`
-    *   Actúa como una única fuente de verdad (*Single Source of Truth*).
-    *   Responsable de interactuar con Firebase (Firestore, Auth, Storage) y abstraer estos detalles de la capa de presentación o lógica de negocio.
+### 3. Capa de Dominio (Modelos)
+- **Componentes:** Data classes de Kotlin en el paquete `models` (Ej: `Producto`, `User`, `Order`).
+- **Responsabilidad:** Representar las entidades centrales del negocio y estructurar los datos extraídos de Firestore.
 
-3.  **Capa de Dominio / Modelos**
-    *   Ubicada en `app/src/main/java/com/vrooma/sistemaventas/app/models/`
-    *   Contiene las entidades de datos básicas que representan el dominio del negocio (ej. Productos, Usuarios, Categorías).
+---
 
-## Stack Tecnológico
+## Flujo de Datos
 
-*   **Lenguaje:** Kotlin
-*   **Plataforma:** Android Nativo (minSdk 24, targetSdk 36)
-*   **UI Components:** XML (ViewBinding / DataBinding habilitados), Material Design Components.
-*   **Backend as a Service (BaaS):** Firebase
-    *   *Firestore:* Base de datos principal NoSQL.
-    *   *Authentication:* Gestión de usuarios.
-    *   *Storage:* Almacenamiento de imágenes y recursos.
-    *   *Analytics:* Seguimiento de uso.
-*   **Librerías de Terceros:**
-    *   `Glide`: Carga y caché de imágenes eficiente.
-    *   `MPAndroidChart`: Generación de gráficos (Dashboard de Administrador).
+1. El **Usuario** interactúa con la UI (ej. pulsa "Comprar").
+2. La **Activity** captura el evento, aplica lógica de negocio básica (ej. validar disponibilidad) y llama a un método asíncrono en el **Repository**.
+3. El **Repository** se comunica con **Firebase Firestore** o **Storage** para procesar la transacción.
+4. Una vez resuelto, el **Repository** devuelve el resultado (o error) a la **Activity** mediante callbacks o corrutinas.
+5. La **Activity** actualiza la interfaz en el hilo principal basándose en el resultado.
 
-## Gestión de Datos y Flujo
+---
 
-1.  La interfaz (Activity/Fragment) solicita datos.
-2.  La petición se enruta a través del Repositorio.
-3.  El Repositorio consulta Firestore.
-4.  Los datos retornados (Modelos) son enviados de vuelta a la interfaz para su visualización.
+## Deuda Técnica y Evolución (Hacia MVVM)
 
-Esta estructura cumple con los principios SOLID, particularmente el principio de responsabilidad única (SRP), manteniendo aisladas las operaciones de UI y red.
+La arquitectura actual presenta áreas de mejora que están planificadas para refactorización:
+
+1. **Fat Activities / Fat Repositories**: Algunas clases (como `AdminActivity` o `OrderRepository`) poseen demasiadas responsabilidades, violando el Principio de Responsabilidad Única (SRP).
+2. **Falta de ViewModels**: La lógica de presentación y el estado de la UI están acoplados al ciclo de vida de la Activity. 
+3. **Manejo de Estado**: Se recomienda introducir `StateFlow` o `LiveData` para hacer la UI reactiva a cambios de datos.
+
+**Objetivo Futuro**: Migrar la lógica de negocio y presentación hacia un capa `ViewModel`, separando completamente el estado de la UI del ciclo de vida de las vistas de Android.

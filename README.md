@@ -1,76 +1,79 @@
-# Vrooma Sistema Ventas
+# Vrooma - Sistema de Ventas (Point of Sale App)
+
+![Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
+![Firebase](https://img.shields.io/badge/BaaS-Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
 
 ## Descripción
-Vrooma Sistema Ventas es una aplicación móvil Android nativa diseñada para gestionar el inventario, catálogo de productos y ventas de una tienda en línea. Proporciona interfaces diferenciadas tanto para clientes (visualización de productos, carrito de compras) como para administradores (gestión de inventario, visualización de métricas).
+**Vrooma Sistema Ventas** es una aplicación móvil nativa para Android construida con Kotlin, diseñada como un sistema de Punto de Venta (POS) y tienda en línea. Proporciona una solución integral para pequeñas empresas, integrando sincronización de inventario en tiempo real, gestión de productos para administradores y una interfaz de e-commerce fluida para clientes.
 
 ## Problema que Resuelve
-Muchos pequeños negocios carecen de una herramienta unificada y móvil para gestionar sus ventas e inventario en tiempo real. Vrooma soluciona esto proporcionando un sistema integrado con la nube que permite a los clientes comprar y a los administradores gestionar, todo desde un dispositivo móvil.
+Muchas PyMEs gestionan su inventario mediante software antiguo de escritorio y carecen de catálogos digitales interactivos. Vrooma permite a los administradores operar todo el inventario desde sus bolsillos, y al mismo tiempo da a los clientes acceso a una plataforma móvil moderna para realizar pedidos.
 
-## Objetivo
-El objetivo principal es ofrecer una solución de software profesional, mantenible y escalable, que sirva no solo como una herramienta funcional para el negocio, sino también como una demostración de buenas prácticas de ingeniería de software para revisión técnica y portafolio profesional.
+## Objetivos
+- Proveer una plataforma *mobile-first* escalable con almacenamiento nativo en la nube.
+- Ofrecer un código estructurado que sirva de base sólida y escalable.
+- Demostrar la integración de la suite de Firebase en un caso de uso real corporativo.
 
 ## Tecnologías Utilizadas
-*   **Lenguaje:** Kotlin
-*   **Plataforma:** Android Nativo (SDK 24 a 36)
-*   **Backend as a Service:** Firebase (Firestore, Auth, Storage)
-*   **UI / UX:** Material Design, XML, ViewBinding
-*   **Librerías Adicionales:** Glide (Imágenes), MPAndroidChart (Gráficos estadísticos)
+- **Lenguaje:** Kotlin
+- **SDK:** Android Nativo (Min SDK 24, Target SDK 36)
+- **Backend as a Service:** Firebase (Auth, Firestore NoSQL, Cloud Storage)
+- **Componentes UI:** Material Design Components, ConstraintLayout, ViewBinding
+- **Librerías Clave:** Glide (manejo eficiente de imágenes en caché), MPAndroidChart (visualización de métricas y analítica).
 
-## Resumen de Arquitectura
-El proyecto implementa el patrón **MVVM (Model-View-ViewModel) adaptado con patrón Repositorio**, garantizando una clara separación de responsabilidades. La capa de UI está aislada de las interacciones directas con la base de datos gracias a los repositorios, los cuales manejan toda la lógica de acceso a datos mediante Firebase Firestore.
-> Para más detalles, consulta [Arquitectura del Proyecto](docs/arquitectura.md).
+## Arquitectura
+El proyecto utiliza una arquitectura **MVC Evolucionada** apalancada en el **Patrón Repositorio**. 
+La interfaz de usuario y sus controladores lógicos se ubican en la capa de Actividades/Fragmentos (`ui/`), mientras que toda la lógica de obtención, parseo y envío de datos a Firebase está estrictamente encapsulada en la capa de datos (`repository/`). Esto prepara el terreno para una futura migración completa a Clean Architecture + MVVM.
 
-## Instrucciones de Instalación
-1. Clona este repositorio: `git clone <url-del-repositorio>`
-2. Abre el proyecto en **Android Studio**.
-3. Sincroniza el proyecto con Gradle.
-4. Genera tu archivo `google-services.json` desde la consola de Firebase y colócalo en el directorio `/app`. (Ver plantilla en `app/google-services.json.example`).
-5. Ejecuta la aplicación en un emulador o dispositivo físico.
+> [!NOTE]
+> Para más detalles, consulta las [Decisiones Técnicas](docs/decisiones-tecnicas.md) y la [Estructura Arquitectónica](docs/arquitectura.md).
 
-## Configuración
-Para configurar la base de datos, roles de administrador y despliegue de reglas de seguridad en Firebase, por favor consulta la documentación técnica:
-> [Configuración de Firebase](docs/configuracion-firebase.md)
+## Requisitos y Configuración
+Para compilar este proyecto requieres:
+- **Android Studio** Ladybug o superior.
+- **JDK 11**+
+- Una cuenta de **Google Firebase**.
 
-## Guía de Uso
-*   **Clientes:** Al iniciar la app, los usuarios pueden registrarse o iniciar sesión. Podrán explorar categorías, ver el detalle de los productos, añadirlos al carrito y realizar compras.
-*   **Administradores:** Iniciar sesión con la cuenta designada (ej. `admin@vrooma.com`) dará acceso a un panel de control avanzado para gestionar productos (CRUD) y visualizar gráficos de rendimiento (Dashboard).
-
-## Estructura del Proyecto
-```text
-Vrooma-SistemaVentas/
-├── app/
-│   ├── src/main/java/com/vrooma/sistemaventas/app/
-│   │   ├── adapter/       # Adaptadores para RecyclerViews
-│   │   ├── firebase/      # Configuración específica de Firebase
-│   │   ├── models/        # Entidades de dominio (Productos, Usuarios)
-│   │   ├── repository/    # Capa de acceso a datos
-│   │   ├── ui/            # Actividades y Fragmentos (Presentación)
-│   │   └── utils/         # Clases utilitarias y extensiones
-│   └── google-services.json.example
-├── docs/                  # Documentación técnica
-├── README.md              # Documentación principal
-└── firestore.rules        # Reglas de seguridad de la base de datos
-```
+La app no se ejecutará sin los servicios en la nube configurados. Asegúrate de generar el archivo de tu proyecto de Firebase.
+Para las instrucciones paso a paso, lee la [Guía de Instalación y Configuración](docs/instalacion.md).
 
 ## Funcionalidades Principales
-*   Catálogo de productos dinámico por categorías.
-*   Carrito de compras persistente.
-*   Autenticación segura de usuarios (Firebase Auth).
-*   Panel de Administración (Gestión de inventario).
-*   Dashboard de métricas con gráficos (MPAndroidChart).
-*   Carga y gestión de imágenes en la nube (Firebase Storage).
 
-## Capturas de Pantalla
-*(Próximamente)*
+**👤 Módulo de Cliente:**
+- Catálogo dinámico con filtrado por categorías.
+- Detalle extendido de producto con manejo de imágenes en caché.
+- Carrito de compras persistente a través del dispositivo.
+- Checkout, facturación local e historial de pedidos.
 
-## Mejoras Futuras
-*   Implementación completa de MVVM con ViewModels y LiveData/StateFlow.
-*   Ampliación de la cobertura de pruebas (Unit testing y UI testing con Espresso).
-*   Integración de pasarela de pagos real.
-*   Soporte para modo oscuro (Dark Mode).
+**🛡️ Módulo de Administrador (Dashboard):**
+- Tablero analítico con métricas en vivo.
+- CRUD Completo de Productos (creación, edición, actualización de stock).
+- Recepción de órdenes de clientes en tiempo real.
+- Carga nativa de imágenes desde galería/cámara directo a la nube.
 
-## Autor
-Nicolás - [Enlace al perfil]
+*(Consulta el [Funcionamiento Completo](docs/funcionamiento.md))*
+
+## Estructura del Proyecto
+El código fuente está centralizado en `app/src/main/java/com/vrooma/sistemaventas/app/`:
+- `models/`: Clases de Dominio (Data classes de Kotlin).
+- `repository/`: Data Access Layer para Firebase.
+- `ui/`: Vistas y Presentadores (Activities/Fragments).
+- `adapter/`: Adaptadores dinámicos para los RecyclerViews.
+
+## Roadmap y Mejoras Futuras
+- [ ] Refactorización completa a Patrón MVVM usando `ViewModels` y `StateFlow`.
+- [ ] Agregar Inyección de Dependencias (Hilt / Dagger).
+- [ ] Incorporar Unit Testing (MockK, JUnit) en la capa de Repositorios.
+- [ ] Incorporar UI Testing (Espresso).
+- [ ] Desplegar integración continua (CI/CD) con GitHub Actions.
+
+## Documentación Técnica Adicional
+- [Documentación del Modelo de Base de Datos](docs/base-datos.md)
+- [Guía de Estructura de Proyecto](docs/estructura-proyecto.md)
+- [Guía de Despliegue en Tienda (AAB/APK)](docs/despliegue.md)
 
 ## Licencia
-Este proyecto es un trabajo de portafolio y está bajo derechos reservados salvo que se especifique lo contrario.
+Este proyecto está licenciado bajo los términos de la Licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
