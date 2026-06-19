@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Vrooma</string>
+    <string name="hint_buscar">¿Qué estás buscando? ✨</string>
+    <string name="hint_precio_max">Filtro por precio máximo</string>
+    <string name="nuevo_producto">Nuevo Tesoro</string>
+    <string name="crear_editar_producto">Detalles de la Pieza</string>
+    <string name="seleccionar_imagen">Cambiar Imagen</string>
+    <string name="guardado">Guardar Cambios</string>
+    <string name="sin_imagen">Sin imagen</string>
+    <string name="titulo_catalogo">Nuestra Colección</string>
+    <string name="titulo_inventario">Gestión de Inventario</string>
+    <string name="nombre_producto_hint">Nombre de la pieza</string>
+    <string name="descripcion_producto_hint">Descripción artesanal</string>
+    <string name="categoria_label">Categoría</string>
+    <string name="color_label">Color</string>
+    <string name="precio_label">Precio</string>
+    <string name="stock_label">Stock disponible</string>
+    <string name="titulo_login">Bienvenido a Vrooma</string>
+    <string name="titulo_registro">Crea tu cuenta</string>
+    <string name="mi_carrito">Mi Carrito</string>
+    <string name="mi_billetera">Mi Billetera</string>
+    <string name="finalizar_compra">Finalizar Compra</string>
+</resources>

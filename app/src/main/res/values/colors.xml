@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Boho Chic & Feminine Palette -->
+    <color name="primary_boho">#D6B3A8</color> <!-- Nude Rose -->
+    <color name="secondary_boho">#E5D2AF</color> <!-- Champagne Gold -->
+    <color name="background_light">#FFFDF9</color> <!-- Cream White -->
+    <color name="surface_boho">#FFFFFF</color>
+    <color name="text_dark">#4A443F</color> <!-- Soft Espresso -->
+    <color name="text_soft">#8B8178</color> <!-- Muted Taupe -->
+    <color name="accent_gold">#C8A96B</color> <!-- Boho Gold -->
+    <color name="error_red">#E57373</color>
+    <color name="colorDivider">#E0E0E0</color> <!-- Light gray for dividers -->
+
+    <!-- Legacy compatibility - mapping old names to new light theme -->
+    <color name="black_primary">#FFFDF9</color>
+    <color name="black_surface">#FFFFFF</color>
+    <color name="gold_primary">#D6B3A8</color>
+    <color name="gold_soft">#E5D2AF</color>
+    <color name="white_text">#4A443F</color>
+    <color name="gray_text">#8B8178</color>
+</resources>
