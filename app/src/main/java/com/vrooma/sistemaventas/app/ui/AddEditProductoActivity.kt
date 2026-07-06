@@ -17,7 +17,9 @@ import com.vrooma.sistemaventas.app.models.ColorItem
 import com.vrooma.sistemaventas.app.models.Producto
 import com.vrooma.sistemaventas.app.repository.CategoriaRepository
 import com.vrooma.sistemaventas.app.repository.ColorRepository
+import com.vrooma.sistemaventas.app.models.StockLog
 import com.vrooma.sistemaventas.app.repository.ProductoRepository
+import com.vrooma.sistemaventas.app.repository.StockLogRepository
 import com.vrooma.sistemaventas.app.utils.UiFeedback
 import java.util.Locale
 
@@ -28,6 +30,7 @@ class AddEditProductoActivity : AppCompatActivity() {
     private var currentImageUrl: String = ""
     private var selectedImageUri: Uri? = null
     private var createdAt: Long = 0L
+    private var originalStock: Int = 0
 
     private val categories = mutableListOf<Categoria>()
     private val colors = mutableListOf<ColorItem>()
@@ -48,6 +51,15 @@ class AddEditProductoActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         productoId = intent.getStringExtra("extra_producto_id")
+
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.toolbar.setNavigationOnClickListener { finish() }
+        if (productoId.isNullOrBlank()) {
+            binding.toolbar.title = "Nuevo Producto"
+        } else {
+            binding.toolbar.title = "Editar Producto"
+        }
         
         setupDynamicSpinners()
 
@@ -149,6 +161,7 @@ class AddEditProductoActivity : AppCompatActivity() {
 
             currentImageUrl = p.imageUrl
             createdAt = p.createdAt
+            originalStock = p.stock
             if (currentImageUrl.isNotBlank()) {
                 binding.ivPreview.visibility = View.VISIBLE
                 Glide.with(this).load(currentImageUrl).centerCrop().into(binding.ivPreview)
@@ -188,8 +201,32 @@ class AddEditProductoActivity : AppCompatActivity() {
                 imageUrl = url,
                 createdAt = if (createdAt == 0L) System.currentTimeMillis() else createdAt
             )
+            val isNew = productoId.isNullOrBlank()
             ProductoRepository.save(p, {
-                UiFeedback.showElegantMessage(binding.root, "¡Guardado con éxito! ✨")
+                val stockDelta = stock - (if (isNew) 0 else originalStock)
+                if (isNew && stock > 0) {
+                    StockLogRepository.add(StockLog(
+                        productId = p.nombre,
+                        productName = p.nombre,
+                        categoria = p.categoria,
+                        tipoMovimiento = "ENTRADA_PRODUCTO",
+                        cantidadDelta = stock,
+                        cantidadDespues = stock,
+                        notas = "Producto creado"
+                    ))
+                } else if (!isNew && stockDelta != 0) {
+                    StockLogRepository.add(StockLog(
+                        productId = p.id,
+                        productName = p.nombre,
+                        categoria = p.categoria,
+                        tipoMovimiento = "ENTRADA_STOCK",
+                        cantidadAntes = originalStock,
+                        cantidadDelta = stockDelta,
+                        cantidadDespues = stock,
+                        notas = "Actualización manual de stock"
+                    ))
+                }
+                UiFeedback.showElegantMessage(binding.root, "¡Guardado con éxito!")
                 finish()
             }, {
                 binding.btnGuardar.isEnabled = true

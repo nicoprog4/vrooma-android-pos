@@ -18,14 +18,14 @@ object ColorRepository {
                 return@addSnapshotListener
             }
             val list = snapshot?.documents?.map { doc ->
-                ColorItem(id = doc.id, nombre = doc.getString("nombre") ?: "")
+                ColorItem(id = doc.id, nombre = doc.getString("nombre") ?: "", hex = doc.getString("hex") ?: "#CCCCCC")
             } ?: emptyList()
             onChange(list)
         }
     }
 
     fun save(color: ColorItem, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
-        val data = hashMapOf("nombre" to color.nombre)
+        val data = hashMapOf("nombre" to color.nombre, "hex" to color.hex)
         if (color.id.isBlank()) {
             ref.add(data).addOnSuccessListener { onSuccess() }.addOnFailureListener { onError(it) }
         } else {
