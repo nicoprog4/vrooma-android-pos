@@ -1,72 +1,64 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isSignedIn() {
+
+    // Función helper: verifica si el usuario autenticado es admin
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email == "admin@vrooma.com";
+    }
+
+    // Función helper: cualquier usuario autenticado
+    function isAuthenticated() {
       return request.auth != null;
     }
 
-    function isAdmin() {
-      return request.auth != null && request.auth.token.email != null && request.auth.token.email == 'admin@vrooma.com';
+    // PRODUCTOS — admin puede todo, autenticados pueden leer
+    match /productos/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
     }
 
-    // Users: users can read/write their own profile; admins can update any
+    // CATEGORÍAS — admin puede todo, autenticados pueden leer
+    match /categorias/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // COLORES — admin puede todo, autenticados pueden leer
+    match /colores/{id} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // VENTAS (colección nueva) — solo admin
+    match /ventas/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // STOCK LOGS — solo admin
+    match /stockLogs/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // USUARIOS — cada usuario puede leer/editar el suyo, admin puede todo
     match /users/{userId} {
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow read: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow delete: if isAdmin();
+      allow read, write: if isAuthenticated() &&
+                            (request.auth.uid == userId || isAdmin());
     }
 
-    // Carts: only the owner or admin can read/write
-    match /carts/{cartId} {
-      allow read, write: if isSignedIn() && ( (resource.data.userId != null && request.auth.uid == resource.data.userId) || (request.resource.data.userId != null && request.auth.uid == request.resource.data.userId) || isAdmin());
+    // WALLET TRANSACTIONS — cada usuario puede leer las suyas, admin puede todo
+    match /walletTransactions/{id} {
+      allow read: if isAuthenticated() &&
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      allow write: if isAuthenticated() &&
+                      (request.resource.data.userId == request.auth.uid || isAdmin());
     }
 
-    // Wallet transactions: users can read their own, admins can read/create
-    match /walletTransactions/{txId} {
-      allow read: if isSignedIn() && (isAdmin() || (resource.data.userId != null && request.auth.uid == resource.data.userId));
-      allow create: if isSignedIn() && (isAdmin() || (request.resource.data.userId != null && request.auth.uid == request.resource.data.userId));
-    }
-
-    // Products and catalog data: public read, admin write
-    match /productos/{document=**} {
-      allow read: if true;
-      // Admin can fully write products. Regular signed-in users may only decrement stock
-      // (to allow purchases) and only update the `stock` and `updatedAt` fields.
+    // ORDERS (legacy — mantener para datos históricos)
+    match /orders/{id} {
+      allow read: if isAuthenticated();
       allow write: if isAdmin();
-      allow update: if isSignedIn() && (
-        // only stock and updatedAt can be modified by clients (check affected keys)
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock','updatedAt'])
-        // new stock must be integer and >= 0
-        && request.resource.data.stock is int
-        && request.resource.data.stock >= 0
-        // new stock must be less than or equal to current stock (only decrement)
-        && resource.data.stock >= request.resource.data.stock
-      );
-    }
-
-    match /categorias/{document=**} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /colores/{document=**} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Orders: user may create their own order; reads allowed for owner and admin
-    match /orders/{orderId} {
-      allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
-      allow read: if isSignedIn() && (isAdmin() || (resource.data.userId != null && request.auth.uid == resource.data.userId));
-      allow update, delete: if isAdmin();
-    }
-
-    // Default deny for anything else
-    match /{document=**} {
-      allow read: if false;
-      allow write: if false;
     }
   }
 }
