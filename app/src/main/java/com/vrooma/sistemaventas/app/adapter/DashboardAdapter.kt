@@ -16,8 +16,8 @@ class DashboardAdapter(
     private val items = mutableListOf<Any>()
 
     companion object {
-        private const val TYPE_HEADER = 0
-        private const val TYPE_ITEM = 1
+        const val TYPE_HEADER = 0
+        const val TYPE_ITEM = 1
     }
 
     override fun getItemViewType(position: Int): Int {

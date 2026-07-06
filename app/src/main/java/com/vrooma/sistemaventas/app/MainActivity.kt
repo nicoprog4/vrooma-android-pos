@@ -4,19 +4,24 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.vrooma.sistemaventas.app.adapter.DashboardAdapter
 import com.vrooma.sistemaventas.app.databinding.ActivityMainBinding
+import com.vrooma.sistemaventas.app.models.Categoria
+import com.vrooma.sistemaventas.app.models.ColorItem
 import com.vrooma.sistemaventas.app.models.Producto
 import com.vrooma.sistemaventas.app.models.User
+import com.vrooma.sistemaventas.app.repository.CategoriaRepository
+import com.vrooma.sistemaventas.app.repository.ColorRepository
 import com.vrooma.sistemaventas.app.repository.ProductoRepository
 import com.vrooma.sistemaventas.app.repository.UserRepository
-import com.vrooma.sistemaventas.app.ui.*
+import com.vrooma.sistemaventas.app.ui.AdminActivity
+import com.vrooma.sistemaventas.app.ui.LoginActivity
+import com.vrooma.sistemaventas.app.ui.ProductDetailActivity
+import com.vrooma.sistemaventas.app.ui.WalletActivity
 import com.vrooma.sistemaventas.app.utils.AuthManager
 import com.vrooma.sistemaventas.app.utils.Seeder
-import com.vrooma.sistemaventas.app.utils.UiFeedback
 
 class MainActivity : AppCompatActivity() {
 
@@ -35,7 +40,6 @@ class MainActivity : AppCompatActivity() {
             setupUI()
             checkUserRole()
             startListening()
-            Seeder.seedUsers() // Ensure test users are available
             checkAndSeedData()
         }, {
             startActivity(Intent(this, LoginActivity::class.java))
@@ -46,12 +50,11 @@ class MainActivity : AppCompatActivity() {
     private fun checkUserRole() {
         val currentUser = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
         val email = currentUser?.email ?: ""
-        
+
         UserRepository.ref.document(AuthManager.currentUserUid).get().addOnSuccessListener { snapshot ->
             val existingRole = snapshot.getString("role")
-            
+
             if (existingRole == null && email.equals("admin@vrooma.com", ignoreCase = true)) {
-                // Admin user doesn't have a profile document yet, create one under their FirebaseAuth UID!
                 val adminUser = User(
                     id = AuthManager.currentUserUid,
                     fullName = "Admin Vrooma",
@@ -81,27 +84,24 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkAndSeedData() {
         val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-        
-        // Seed Categories if empty
+
         db.collection("categorias").get().addOnSuccessListener { snapshot ->
             if (snapshot.isEmpty) {
                 val defaults = listOf("Cojín Liso", "Cojín Textura", "Riñonera Liso", "Riñonera Textura", "Mantas", "Varios")
                 defaults.forEach { name ->
-                    com.vrooma.sistemaventas.app.repository.CategoriaRepository.save(com.vrooma.sistemaventas.app.models.Categoria(nombre = name), { }, { })
+                    CategoriaRepository.save(Categoria(nombre = name), { }, { })
                 }
             }
         }
-        
-        // Seed Colors if empty
+
         db.collection("colores").get().addOnSuccessListener { snapshot ->
             if (snapshot.isEmpty) {
                 val defaults = listOf("Blanco", "Hueso", "Dorado", "Terracota", "Oliva")
                 defaults.forEach { name ->
-                    com.vrooma.sistemaventas.app.repository.ColorRepository.save(com.vrooma.sistemaventas.app.models.ColorItem(nombre = name), { }, { })
+                    ColorRepository.save(ColorItem(nombre = name), { }, { })
                 }
             }
         }
-        // Seed Products if empty
         Seeder.seedProducts()
     }
 
@@ -113,7 +113,20 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        binding.rvProductos.layoutManager = LinearLayoutManager(this)
+        val displayMetrics = resources.displayMetrics
+        val screenWidthDp = displayMetrics.widthPixels / displayMetrics.density
+        val spanCount = (screenWidthDp / 220).toInt().coerceAtLeast(1)
+        val gridLayoutManager = androidx.recyclerview.widget.GridLayoutManager(this, spanCount)
+        gridLayoutManager.spanSizeLookup = object : androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int {
+                return if (adapter.getItemViewType(position) == DashboardAdapter.TYPE_HEADER) {
+                    spanCount
+                } else {
+                    1
+                }
+            }
+        }
+        binding.rvProductos.layoutManager = gridLayoutManager
         binding.rvProductos.adapter = adapter
 
         binding.etBuscar.addTextChangedListener(object : TextWatcher {
@@ -126,10 +139,6 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_catalogo -> true
-                R.id.nav_cart -> {
-                    startActivity(Intent(this, CartActivity::class.java))
-                    false // Don't select, just open activity
-                }
                 R.id.nav_wallet -> {
                     startActivity(Intent(this, WalletActivity::class.java))
                     false
@@ -139,14 +148,28 @@ class MainActivity : AppCompatActivity() {
                     false
                 }
                 R.id.nav_logout -> {
-                    AuthManager.signOut()
-                    startActivity(Intent(this, LoginActivity::class.java))
-                    finishAffinity()
+                    confirmLogout()
                     false
                 }
                 else -> false
             }
         }
+    }
+
+    private fun confirmLogout() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Cerrar sesión")
+            .setMessage("¿Estás seguro que deseas salir de Vrooma?")
+            .setPositiveButton("Sí, salir") { _, _ ->
+                listener?.remove()
+                AuthManager.signOut()
+                startActivity(Intent(this, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                })
+                finish()
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
     }
 
     private fun startListening() {

@@ -5,17 +5,13 @@
         android:icon="@android:drawable/ic_menu_gallery"
         android:title="Colección" />
     <item
-        android:id="@+id/nav_cart"
-        android:icon="@android:drawable/ic_menu_save"
-        android:title="Carrito" />
+        android:id="@+id/nav_admin"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Admin" />
     <item
         android:id="@+id/nav_wallet"
         android:icon="@android:drawable/ic_menu_today"
         android:title="Billetera" />
-    <item
-        android:id="@+id/nav_admin"
-        android:icon="@android:drawable/ic_menu_manage"
-        android:title="Admin" />
     <item
         android:id="@+id/nav_logout"
         android:icon="@android:drawable/ic_lock_power_off"
