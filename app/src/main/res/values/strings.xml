@@ -20,4 +20,13 @@
     <string name="mi_carrito">Mi Carrito</string>
     <string name="mi_billetera">Mi Billetera</string>
     <string name="finalizar_compra">Finalizar Compra</string>
+
+    <string name="exportar_inventario">Exportar inventario</string>
+    <string name="exportar_ventas">Exportar ventas</string>
+    <string name="nueva_venta">Nueva venta</string>
+    <string name="registrar_venta">Registrar venta</string>
+    <string name="editar_venta">Editar venta</string>
+    <string name="panel_control">PANEL DE CONTROL</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="confirmar_salida">¿Estás seguro que deseas salir de Vrooma?</string>
 </resources>

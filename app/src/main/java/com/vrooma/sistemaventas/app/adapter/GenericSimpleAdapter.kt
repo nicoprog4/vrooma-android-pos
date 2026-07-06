@@ -9,7 +9,8 @@ class GenericSimpleAdapter(private val items: List<String>) : RecyclerView.Adapt
     class VH(val binding: android.widget.TextView) : RecyclerView.ViewHolder(binding)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val tv = LayoutInflater.from(parent.context).inflate(com.vrooma.sistemaventas.app.R.layout.item_simple_text, parent, false) as android.widget.TextView
+        val tv = LayoutInflater.from(parent.context).inflate(android.R.layout.simple_list_item_1, parent, false) as android.widget.TextView
+        tv.setPadding(28, 16, 28, 16)
         return VH(tv)
     }
 

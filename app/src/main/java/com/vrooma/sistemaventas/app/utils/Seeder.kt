@@ -1,57 +1,6 @@
 package com.vrooma.sistemaventas.app.utils
 
-import com.vrooma.sistemaventas.app.models.User
-import com.vrooma.sistemaventas.app.repository.UserRepository
-
 object Seeder {
-
-    fun seedUsers(onComplete: () -> Unit = {}) {
-        val users = listOf(
-            User(
-                fullName = "Admin Vrooma",
-                email = "admin@vrooma.com",
-                role = "ADMIN",
-                walletBalance = 0.0
-            ),
-            User(
-                fullName = "Juan Pérez",
-                email = "juan@vrooma.com",
-                role = "CLIENT",
-                walletBalance = 5000000.0
-            ),
-            User(
-                fullName = "María Gómez",
-                email = "maria@vrooma.com",
-                role = "CLIENT",
-                walletBalance = 3000000.0
-            ),
-            User(
-                fullName = "Carlos Rodríguez",
-                email = "carlos@vrooma.com",
-                role = "CLIENT",
-                walletBalance = 10000000.0
-            )
-        )
-
-        var count = 0
-        users.forEach { user ->
-            // Check if user exists by email before adding
-            UserRepository.ref.whereEqualTo("email", user.email).get().addOnSuccessListener { snapshot ->
-                if (snapshot.isEmpty) {
-                    UserRepository.save(user, {
-                        count++
-                        if (count == users.size) onComplete()
-                    }, {
-                        count++
-                        if (count == users.size) onComplete()
-                    })
-                } else {
-                    count++
-                    if (count == users.size) onComplete()
-                }
-            }
-        }
-    }
 
     fun seedProducts(onComplete: () -> Unit = {}) {
         val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()

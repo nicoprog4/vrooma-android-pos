@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== VROOMA ROSE — NIGHT MODE =====
+         Oscuridad cálida y femenina.
+    ========================================= -->
+
+    <color name="bg_warm">#1E1215</color>
+    <color name="bg_cream">#1E1215</color>
+    <color name="bg_card">#2A1C20</color>
+    <color name="bg_section">#352428</color>
+    <color name="bg_dark">#120B0D</color>
+    <color name="bg_surface_dark">#1E1215</color>
+
+    <color name="text_primary">#F0E6E0</color>
+    <color name="text_secondary">#A8908A</color>
+    <color name="text_on_primary">#FDF8F5</color>
+    <color name="text_on_dark">#F5EDE8</color>
+    <color name="text_muted">#705A58</color>
+
+    <color name="primary_deep">#D495A8</color>
+    <color name="primary_dark">#E8C4B8</color>
+    <color name="primary_light">#F2DCE0</color>
+
+    <color name="divider">#3A2A28</color>
+
+    <!-- ROSE PALETTE (dark mode) -->
+    <color name="rose_primary">#D495A8</color>
+    <color name="rose_dark">#B5788A</color>
+    <color name="rose_light">#2A1C20</color>
+    <color name="rose_gold">#D4A890</color>
+    <color name="rose_gold_dark">#B8926E</color>
+    <color name="rose_gold_light">#4A3A38</color>
+    <color name="gold_warm">#C9A07A</color>
+    <color name="blush">#3A2A30</color>
+    <color name="sage">#6B8F71</color>
+    <color name="gold_premium">#C9A07A</color>
+    <color name="gold_light">#D4A890</color>
+    <color name="error_deep">#D04A5A</color>
+    <color name="success_sage">#6B8F71</color>
+    <color name="stock_low">#D4872A</color>
+    <color name="stock_ok">#6B8F71</color>
+    <color name="error_red">#D04A5A</color>
+
+    <!-- GRADIENTES -->
+    <color name="gradient_rose_start">#D495A8</color>
+    <color name="gradient_rose_end">#B5788A</color>
+    <color name="gradient_rosegold_start">#D4A890</color>
+    <color name="gradient_rosegold_end">#B8926E</color>
+
+    <!-- LEGACY ALIASES -->
+    <color name="background_light">#1E1215</color>
+    <color name="surface_boho">#2A1C20</color>
+    <color name="surface_secondary">#352428</color>
+    <color name="text_dark">#F0E6E0</color>
+    <color name="text_soft">#A8908A</color>
+    <color name="primary_boho">#D495A8</color>
+    <color name="colorDivider">#3A2A28</color>
+</resources>

@@ -1,20 +1,122 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Vrooma" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary_boho</item>
-        <item name="colorOnPrimary">@color/surface_boho</item>
-        <item name="colorSecondary">@color/secondary_boho</item>
-        <item name="android:windowBackground">@color/background_light</item>
-        <item name="android:statusBarColor">@color/background_light</item>
+        <item name="colorPrimary">@color/rose_primary</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorPrimaryContainer">@color/rose_gold_light</item>
+        <item name="colorSecondary">@color/gold_warm</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/bg_section</item>
+        <item name="colorError">@color/error_deep</item>
+        <item name="colorOnError">@color/text_on_primary</item>
+        <item name="android:windowBackground">@color/bg_cream</item>
+        <item name="android:statusBarColor">@color/bg_cream</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
-        <item name="android:navigationBarColor">@color/background_light</item>
+        <item name="android:navigationBarColor">@color/bg_cream</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o">true</item>
     </style>
 
+    <style name="ShapeVrooma.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeVrooma.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeVrooma.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Vrooma.Small" parent="ShapeVrooma.Small" />
+    <style name="ShapeAppearance.Vrooma.Medium" parent="ShapeVrooma.Medium" />
+    <style name="ShapeAppearance.Vrooma.Large" parent="ShapeVrooma.Large" />
+    <style name="ShapeAppearance.Vrooma.Card" parent="ShapeVrooma.Medium" />
+    <style name="ShapeAppearance.Vrooma.Button" parent="ShapeVrooma.Small" />
     <style name="RoundedTopCorners">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">24dp</item>
         <item name="cornerSizeTopRight">24dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="TextVrooma.H1" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextVrooma.H2" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">serif</item>
+    </style>
+
+    <style name="TextVrooma.H3" parent="">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextVrooma.Body" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="TextVrooma.Caption" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="ButtonVrooma.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/rose_primary</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="ButtonVrooma.Outline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/rose_primary</item>
+        <item name="android:textColor">@color/rose_primary</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="ButtonVrooma.Gold" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/gold_warm</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="BottomSheetVrooma" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_bottom_sheet</item>
+        <item name="android:elevation">4dp</item>
+        <item name="shapeAppearanceOverlay">@style/RoundedTopCorners</item>
+        <item name="backgroundTint">@color/bg_cream</item>
+    </style>
+
+    <style name="MaterialAlertDialog_Vrooma" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/rose_primary</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Vrooma.Medium</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ButtonVrooma.Primary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ButtonVrooma.Outline</item>
     </style>
 </resources>

@@ -1,25 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@color/surface_boho" />
-            <corners android:radius="12dp" />
-            <stroke
-                android:width="1dp"
-                android:color="@color/secondary_boho" />
-        </shape>
-    </item>
-    <item
-        android:gravity="end|center_vertical"
-        android:right="12dp">
-        <vector
-            android:width="12dp"
-            android:height="12dp"
-            android:viewportWidth="24"
-            android:viewportHeight="24">
-            <path
-                android:fillColor="@color/text_soft"
-                android:pathData="M7,10l5,5 5,-5z" />
-        </vector>
-    </item>
-</layer-list>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="20dp" />
+    <solid android:color="@color/gold_light" />
+</shape>

@@ -3,13 +3,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingHorizontal="16dp"
-    android:paddingTop="24dp"
-    android:paddingBottom="8dp"
-    android:textSize="18sp"
+    android:paddingTop="28dp"
+    android:paddingBottom="10dp"
+    android:textSize="19sp"
     android:textStyle="bold"
     android:fontFamily="serif"
-    android:textColor="@color/primary_boho"
-    android:textAllCaps="true"
-    android:letterSpacing="0.1"
-    android:background="@color/background_light" />
-
+    android:textColor="@color/primary_deep"
+    android:letterSpacing="0.02"
+    android:background="@color/bg_warm" />

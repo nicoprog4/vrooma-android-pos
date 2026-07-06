@@ -1,189 +1,299 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:background="@color/bg_cream">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarAdmin"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_light"
-        app:elevation="0dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:background="@color/rose_dark"
+        app:elevation="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="8dp"
+            app:layout_scrollFlags="scroll|enterAlways">
 
-            <TextView
-                android:id="@+id/tvAdminTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="serif"
-                android:text="Configuración"
-                android:textColor="@color/text_dark"
-                android:textSize="28sp"
-                android:textStyle="italic" />
-
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/tabLayout"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@color/surface_boho"
-                app:tabIndicatorColor="@color/primary_boho"
-                app:tabSelectedTextColor="@color/primary_boho"
-                app:tabTextColor="@color/text_soft"
-                app:tabMode="scrollable">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Productos" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <com.google.android.material.tabs.TabItem
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PANEL DE CONTROL"
+                        android:textColor="@color/rose_gold_light"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.2"
+                        style="@style/TextVrooma.Caption" />
+
+                    <TextView
+                        android:id="@+id/tvAdminTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Vrooma Admin"
+                        android:textColor="@color/text_on_primary"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:fontFamily="serif" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnViewCharts"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Categorías" />
-
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Colores" />
-
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Usuarios" />
-
-                <com.google.android.material.tabs.TabItem
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ventas" />
-            </com.google.android.material.tabs.TabLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTopUpAll"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Asignar 900,000 a todos"
-                app:cornerRadius="20dp"
-                app:backgroundTint="@color/accent_gold"
-                android:textColor="@color/surface_boho" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnViewCharts"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Ver Gráficas"
-                app:cornerRadius="20dp"
-                app:backgroundTint="@color/primary_boho"
-                android:textColor="@color/surface_boho" />
+                    android:layout_height="40dp"
+                    android:text="Reportes"
+                    android:textSize="11sp"
+                    android:textColor="@color/rose_dark"
+                    app:backgroundTint="@color/rose_gold_light"
+                    app:cornerRadius="20dp"
+                    app:icon="@android:drawable/ic_dialog_dialer"
+                    app:iconSize="16dp" />
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/layoutSalesSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
                 android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/tvTotalVentas"
-                    android:layout_width="wrap_content"
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Ventas Totales: $0.00"
-                    android:textColor="@color/primary_boho"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/rose_primary">
 
-                <TextView
-                    android:id="@+id/tvOrdenesTotales"
-                    android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="VENTAS TOTALES"
+                            android:textColor="@color/text_on_primary"
+                            android:textSize="9sp"
+                            android:letterSpacing="0.12"
+                            android:textAllCaps="true" />
+
+                        <TextView
+                            android:id="@+id/tvTotalVentas"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="$0"
+                            android:textColor="@color/text_on_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Órdenes: 0"
-                    android:textColor="@color/text_soft" />
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/bg_card"
+                    app:strokeWidth="0.5dp"
+                    app:strokeColor="@color/divider">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="REGISTROS"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="9sp"
+                            android:letterSpacing="0.12"
+                            android:textAllCaps="true" />
+
+                        <TextView
+                            android:id="@+id/tvOrdenesTotales"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tabLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_tab_layout"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="4dp"
+                    app:tabIndicatorColor="@color/rose_primary"
+                    app:tabIndicatorHeight="0dp"
+                    app:tabIndicatorGravity="bottom"
+                    app:tabSelectedTextColor="@color/rose_dark"
+                    app:tabTextColor="@color/text_on_primary"
+                    app:tabTextAppearance="@android:style/TextAppearance.Small"
+                    app:tabMode="scrollable"
+                    app:tabGravity="start"
+                    app:tabPaddingStart="12dp"
+                    app:tabPaddingEnd="12dp"
+                    app:tabRippleColor="@color/rose_gold_light"
+                    app:tabBackground="@drawable/bg_tab_selector">
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Inventario" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Productos" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ventas" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Catálogo" />
+                </com.google.android.material.tabs.TabLayout>
+            </HorizontalScrollView>
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAdmin"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingBottom="100dp"
-        app:layout_constraintTop_toBottomOf="@id/appBarAdmin"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:paddingTop="12dp"
+        android:paddingBottom="136dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardNav"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="80dp"
+        android:layout_gravity="bottom"
         android:layout_margin="12dp"
-
-        app:cardCornerRadius="24dp"
-        app:cardElevation="12dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:cardCornerRadius="28dp"
+        app:cardElevation="16dp"
+        app:strokeWidth="0dp">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/surface_boho"
-            app:itemIconSize="24dp"
-            app:itemPaddingTop="12dp"
-            app:itemPaddingBottom="12dp"
-            app:itemIconTint="@color/primary_boho"
-            app:itemTextColor="@color/text_dark"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:paddingVertical="4dp"
+            app:itemIconSize="22dp"
+            app:itemIconTint="@color/text_muted"
+            app:itemTextColor="@color/text_secondary"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/bottom_nav_menu" />
     </com.google.android.material.card.MaterialCardView>
 
-
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnGuardarStock"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Guardar Cambios de Stock"
-        android:textColor="@color/surface_boho"
+        android:layout_height="44dp"
+        android:text="Guardar"
+        android:textColor="@color/text_on_primary"
+        android:textSize="13sp"
         android:visibility="gone"
-        app:backgroundTint="@color/accent_gold"
-        app:cornerRadius="24dp"
-        app:elevation="8dp"
-        app:layout_constraintBottom_toTopOf="@id/cardNav"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="8dp" />
+        app:backgroundTint="@color/rose_primary"
+        app:cornerRadius="22dp"
+        app:elevation="6dp"
+        app:icon="@android:drawable/ic_menu_save"
+        app:iconSize="16dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="104dp" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/primary_boho"
-        app:tint="@color/surface_boho"
-        app:layout_constraintBottom_toTopOf="@id/cardNav"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:text="Agregar"
+        app:icon="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/rose_primary"
+        android:textColor="@color/text_on_primary"
+        app:iconTint="@color/text_on_primary"
+        app:elevation="6dp"
+        android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="104dp" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnExportExcel"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:text="Exportar"
+        android:textColor="@color/text_on_primary"
+        android:textSize="13sp"
+        android:visibility="gone"
+        app:backgroundTint="@color/sage"
+        app:cornerRadius="22dp"
+        app:elevation="6dp"
+        app:icon="@android:drawable/ic_menu_share"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="104dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnExportVentas"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:text="Exportar ventas"
+        android:textColor="@color/text_on_primary"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:backgroundTint="@color/rose_primary"
+        app:cornerRadius="22dp"
+        app:elevation="6dp"
+        app:icon="@android:drawable/ic_menu_share"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="168dp" />
 
-
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
