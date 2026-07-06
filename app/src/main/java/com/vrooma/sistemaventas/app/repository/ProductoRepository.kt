@@ -3,6 +3,7 @@ package com.vrooma.sistemaventas.app.repository
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.vrooma.sistemaventas.app.models.Producto
+import com.vrooma.sistemaventas.app.models.StockLog
 import java.util.Locale
 
 object ProductoRepository {
@@ -147,6 +148,40 @@ object ProductoRepository {
             transaction.update(docRef, "stock", newStock)
         }
             .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { onError(it) }
+    }
+
+    fun changeStockWithLog(
+        producto: Producto,
+        delta: Int,
+        tipoMovimiento: String,
+        notas: String,
+        onSuccess: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        db.runTransaction { transaction ->
+            val docRef = ref.document(producto.id)
+            val snapshot = transaction.get(docRef)
+            val current = numberToInt(snapshot.get("stock"))
+            val newStock = (current + delta).coerceAtLeast(0)
+            transaction.update(docRef, "stock", newStock)
+        }
+            .addOnSuccessListener {
+                StockLogRepository.add(
+                    StockLog(
+                        productId = producto.id,
+                        productName = producto.nombre,
+                        categoria = producto.categoria,
+                        tipoMovimiento = tipoMovimiento,
+                        cantidadAntes = producto.stock,
+                        cantidadDelta = delta,
+                        cantidadDespues = (producto.stock + delta).coerceAtLeast(0),
+                        notas = notas,
+                        createdAt = System.currentTimeMillis()
+                    )
+                )
+                onSuccess()
+            }
             .addOnFailureListener { onError(it) }
     }
 }

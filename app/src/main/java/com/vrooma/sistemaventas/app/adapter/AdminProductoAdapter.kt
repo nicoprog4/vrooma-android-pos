@@ -34,6 +34,18 @@ class AdminProductoAdapter(
         b.tvDetalles.text = "${p.categoria} • ${p.color}"
         b.tvStock.text = effectiveStock.toString()
 
+        // Mostrar delta pendiente
+        if (delta != 0) {
+            b.tvDelta.visibility = android.view.View.VISIBLE
+            b.tvDelta.text = if (delta > 0) "+$delta" else "$delta"
+            b.tvDelta.setTextColor(
+                if (delta > 0) b.root.context.getColor(R.color.stock_ok)
+                else b.root.context.getColor(R.color.error_deep)
+            )
+        } else {
+            b.tvDelta.visibility = android.view.View.INVISIBLE
+        }
+
         Glide.with(b.root)
             .load(p.imageUrl)
             .placeholder(R.drawable.bg_image_placeholder)
@@ -64,6 +76,8 @@ class AdminProductoAdapter(
         displayedProducts = list.toMutableList()
         notifyDataSetChanged()
     }
+
+    val currentList: List<Producto> get() = originalProducts
 
     fun getPendingChanges(): Map<String, Int> = pendingDeltas
 
